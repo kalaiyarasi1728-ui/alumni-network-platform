@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — Aurora Alumni Network</title>
+  <meta name="description" content="Sign in to the Aurora Alumni Network demo using Student, Alumni, or Admin roles." />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body data-page="login">
+  <div id="site-header"></div>
+
+  <main class="auth-wrap">
+    <div class="container">
+      <div class="auth-card">
+        <div class="auth-aside">
+          <div>
+            <a href="index.html" class="brand light">
+              <img src="assets/icons/logo.svg" alt="" class="brand-mark" />
+              <span class="brand-text">
+                <span class="brand-name">Aurora Alumni</span>
+                <span class="brand-sub">Institute Network</span>
+              </span>
+            </a>
+            <h2>Welcome Back to Your Campus Network.</h2>
+            <p>Access alumni referrals, mentorship requests, event RSVPs, fundraising updates, and administrative analytics in one place.</p>
+          </div>
+          <div style="font-size:12px;color:rgba(241,245,249,0.62);margin-top:28px;">
+            Demo notice: Authentication is simulated on the frontend with LocalStorage only. It is not secure production authentication.
+          </div>
+        </div>
+
+        <div class="auth-body">
+          <h1 style="font-size:26px;margin-bottom:4px;">Sign In</h1>
+          <p class="text-muted mb-2" style="font-size:14px;">Choose a quick demo role or enter your credentials.</p>
+
+          <div class="demo-box">
+            <strong>Quick-fill Demo Accounts (Frontend Simulation):</strong>
+            <div class="demo-role-pills">
+              <button type="button" class="btn btn-soft btn-sm" data-demo-role="Admin">Admin</button>
+              <button type="button" class="btn btn-soft btn-sm" data-demo-role="Alumni">Alumni</button>
+              <button type="button" class="btn btn-soft btn-sm" data-demo-role="Student">Student</button>
+            </div>
+          </div>
+
+          <form id="login-form" class="form-grid" style="grid-template-columns:1fr;" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="login-email">Email Address</label>
+              <input type="email" id="login-email" class="input" required placeholder="name@auroraalumni.edu" autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="login-password">Password</label>
+              <input type="password" id="login-password" class="input" required placeholder="Enter password" autocomplete="current-password" />
+            </div>
+            <div class="form-error" id="login-error" role="alert"></div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block">Sign In</button>
+          </form>
+
+          <p class="text-center text-muted mt-3" style="font-size:13.5px;">
+            New to Aurora Alumni? <a href="register.html" style="color:var(--primary);font-weight:600;">Create an account</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

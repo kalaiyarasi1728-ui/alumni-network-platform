@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job & Internship Board — Aurora Alumni Network</title>
+  <meta name="description" content="Explore alumni-referred jobs, internships, and research fellowships or post opportunities for the Aurora community." />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body data-page="jobs">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-row">
+        <div>
+          <nav class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Job Board</span></nav>
+          <h1 class="page-title">Career & Internship Board</h1>
+          <p class="page-lead">Alumni-referred engineering, data science, product, healthcare, and research openings.</p>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="post-job-btn">+ Post Opportunity</button>
+      </div>
+    </section>
+
+    <section class="section-sm" style="padding-bottom:72px;">
+      <div class="container">
+        <div class="filter-bar compact" style="grid-template-columns:2fr 1fr 1fr;">
+          <input type="search" id="job-search" class="input" placeholder="Search role, company, or skill..." aria-label="Search jobs" />
+          <select id="job-location" class="select" aria-label="Filter by location">
+            <option value="">All Locations</option>
+            <option value="Bangalore">Bangalore</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Remote">Remote</option>
+          </select>
+          <select id="job-type" class="select" aria-label="Filter by type">
+            <option value="">All Types</option>
+            <option value="Full-Time">Full-Time</option>
+            <option value="Internship">Internship</option>
+            <option value="Fellowship">Fellowship</option>
+            <option value="Contract">Contract</option>
+          </select>
+        </div>
+
+        <div class="mb-2"><span class="text-muted" id="job-count" style="font-size:13.5px;font-weight:500;"></span></div>
+        <div class="grid-2" id="jobs-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/app.js"></script>
+  <script src="js/jobs.js"></script>
+</body>
+</html>

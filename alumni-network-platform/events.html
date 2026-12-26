@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Events & Reunions — Aurora Alumni Network</title>
+  <meta name="description" content="Explore upcoming and past alumni reunions, workshops, webinars, and networking events. RSVP and manage events." />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body data-page="events">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-row">
+        <div>
+          <nav class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Events</span></nav>
+          <h1 class="page-title">Events & Reunions</h1>
+          <p class="page-lead">Join chapter meetups, career summits, and virtual sessions connecting generations of graduates.</p>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="create-event-btn">+ Create Event</button>
+      </div>
+    </section>
+
+    <section class="section-sm" style="padding-bottom:72px;">
+      <div class="container">
+        <div class="flex-between mb-3">
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-event-tab="upcoming">Upcoming Events</button>
+            <button type="button" class="tab-btn" data-event-tab="past">Past Events</button>
+            <button type="button" class="tab-btn" data-event-tab="mine">My RSVPs</button>
+          </div>
+        </div>
+
+        <div class="filter-bar compact" style="grid-template-columns:2fr 1fr 1fr;">
+          <input type="search" id="evt-search" class="input" placeholder="Search events or venues..." aria-label="Search events" />
+          <select id="evt-mode" class="select" aria-label="Filter by mode">
+            <option value="">All Modes</option>
+            <option value="In-Person">In-Person</option>
+            <option value="Hybrid">Hybrid</option>
+            <option value="Virtual">Virtual</option>
+          </select>
+          <select id="evt-category" class="select" aria-label="Filter by category">
+            <option value="">All Categories</option>
+            <option value="Reunion">Reunion</option>
+            <option value="Career">Career</option>
+            <option value="Entrepreneurship">Entrepreneurship</option>
+            <option value="Webinar">Webinar</option>
+            <option value="Networking">Networking</option>
+          </select>
+        </div>
+
+        <div class="grid-3" id="events-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/app.js"></script>
+  <script src="js/events.js"></script>
+</body>
+</html>
