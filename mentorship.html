@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mentorship Program — Aurora Alumni Network</title>
+  <meta name="description" content="Connect with experienced alumni mentors, submit mentorship requests, and track student-mentor matches." />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body data-page="mentorship">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Mentorship</span></nav>
+        <h1 class="page-title">Alumni Mentorship Program</h1>
+        <p class="page-lead">One-on-one guidance across career pivots, research fellowships, startups, and technical interviews.</p>
+      </div>
+    </section>
+
+    <section class="section-sm" style="padding-bottom:72px;">
+      <div class="container">
+        <div class="flex-between mb-3">
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-mentor-tab="mentors">Find Mentors</button>
+            <button type="button" class="tab-btn" data-mentor-tab="student">Student View (My Requests)</button>
+            <button type="button" class="tab-btn" data-mentor-tab="mentor-inbox">Mentor View (Manage Requests)</button>
+          </div>
+        </div>
+
+        <div id="mentorship-mount"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/app.js"></script>
+  <script src="js/mentorship.js"></script>
+</body>
+</html>

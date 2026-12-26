@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join Network — Aurora Alumni Network</title>
+  <meta name="description" content="Register as a Student, Alumni, or Admin member on the Aurora Alumni Network frontend demo." />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body data-page="register">
+  <div id="site-header"></div>
+
+  <main class="auth-wrap">
+    <div class="container">
+      <div class="auth-card">
+        <div class="auth-aside">
+          <div>
+            <a href="index.html" class="brand light">
+              <img src="assets/icons/logo.svg" alt="" class="brand-mark" />
+              <span class="brand-text">
+                <span class="brand-name">Aurora Alumni</span>
+                <span class="brand-sub">Institute Network</span>
+              </span>
+            </a>
+            <h2>Join a Lifelong Community.</h2>
+            <p>Create a demo account to list your profile in the directory, apply to referral jobs, connect with mentors, or manage events.</p>
+          </div>
+          <div style="font-size:12px;color:rgba(241,245,249,0.62);margin-top:28px;">
+            Frontend-only simulated registration saved in LocalStorage. Do not enter real passwords.
+          </div>
+        </div>
+
+        <div class="auth-body">
+          <h1 style="font-size:26px;margin-bottom:4px;">Create Account</h1>
+          <p class="text-muted mb-2" style="font-size:14px;">Select your role to personalize your experience.</p>
+
+          <form id="register-form" class="form-grid" novalidate>
+            <div class="form-group full">
+              <label class="form-label" for="reg-name">Full Name *</label>
+              <input type="text" id="reg-name" class="input" required placeholder="e.g., Arjun Menon" />
+              <span class="form-error"></span>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="reg-email">Email Address *</label>
+              <input type="email" id="reg-email" class="input" required placeholder="name@example.edu" />
+              <span class="form-error"></span>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="reg-password">Password (min 6 chars) *</label>
+              <input type="password" id="reg-password" class="input" required placeholder="Create a demo password" />
+              <span class="form-error"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-dept">Department *</label>
+              <select id="reg-dept" class="select">
+                <option>Computer Science</option>
+                <option>Data Science & AI</option>
+                <option>Electronics & Comm.</option>
+                <option>Mechanical Engg.</option>
+                <option>Biomedical Engg.</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-year">Graduation Year *</label>
+              <input type="number" id="reg-year" class="input" required min="1990" max="2032" value="2024" />
+              <span class="form-error"></span>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="reg-role">User Role *</label>
+              <select id="reg-role" class="select">
+                <option value="Alumni">Alumni</option>
+                <option value="Student">Student</option>
+                <option value="Admin">Admin</option>
+              </select>
+            </div>
+            <div class="full mt-1">
+              <button type="submit" class="btn btn-primary btn-lg btn-block">Join Alumni Network</button>
+            </div>
+          </form>
+
+          <p class="text-center text-muted mt-3" style="font-size:13.5px;">
+            Already registered? <a href="login.html" style="color:var(--primary);font-weight:600;">Sign in</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

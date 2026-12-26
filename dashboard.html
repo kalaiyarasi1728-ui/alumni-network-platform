@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Aurora Alumni Network</title>
+  <meta name="description" content="Manage alumni, events, jobs, mentorship requests, fundraising campaigns, announcements, and platform analytics." />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body data-page="dashboard">
+  <div id="site-header"></div>
+
+  <div class="dash-shell">
+    <aside class="dash-sidebar" aria-label="Dashboard navigation">
+      <div class="dash-side-label">Analytics</div>
+      <button type="button" class="dash-nav-btn active" data-dash-tab="overview">Overview</button>
+
+      <div class="dash-side-label">Management</div>
+      <button type="button" class="dash-nav-btn" data-dash-tab="alumni">Alumni <span class="count-pill" id="cnt-alumni">0</span></button>
+      <button type="button" class="dash-nav-btn" data-dash-tab="events">Events <span class="count-pill" id="cnt-events">0</span></button>
+      <button type="button" class="dash-nav-btn" data-dash-tab="jobs">Jobs <span class="count-pill" id="cnt-jobs">0</span></button>
+      <button type="button" class="dash-nav-btn" data-dash-tab="mentorship">Mentorship <span class="count-pill" id="cnt-mentorship">0</span></button>
+      <button type="button" class="dash-nav-btn" data-dash-tab="campaigns">Campaigns <span class="count-pill" id="cnt-campaigns">0</span></button>
+      <button type="button" class="dash-nav-btn" data-dash-tab="announcements">Announcements <span class="count-pill" id="cnt-announcements">0</span></button>
+
+      <div class="dash-side-label">Logs</div>
+      <button type="button" class="dash-nav-btn" data-dash-tab="emails">Email Log <span class="count-pill" id="cnt-emails">0</span></button>
+    </aside>
+
+    <main class="dash-main" id="dash-panels">
+      <div class="dash-head">
+        <div>
+          <h1 style="font-size:26px;">Admin Dashboard</h1>
+          <div class="mt-1" id="dash-role-banner"></div>
+        </div>
+        <div class="flex-gap">
+          <button type="button" class="btn btn-outline btn-sm" id="dash-export-csv">Download CSV Report</button>
+          <a href="index.html" class="btn btn-soft btn-sm">Public Site</a>
+        </div>
+      </div>
+
+      <!-- OVERVIEW -->
+      <section class="dash-panel active" id="panel-overview">
+        <div class="kpi-grid" id="dash-kpis"></div>
+        <div class="chart-grid">
+          <div class="chart-card">
+            <h3>Alumni by Graduation Batch</h3>
+            <p class="text-muted" style="font-size:12.5px;">Live distribution from LocalStorage directory</p>
+            <div class="chart-canvas-wrap"><canvas id="chart-batches"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <h3>Alumni by Profession</h3>
+            <p class="text-muted" style="font-size:12.5px;">Industry mix across registered graduates</p>
+            <div class="chart-canvas-wrap"><canvas id="chart-professions"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ALUMNI -->
+      <section class="dash-panel" id="panel-alumni">
+        <div class="flex-between mb-2">
+          <h2 style="font-size:19px;">Manage Alumni Directory</h2>
+          <a href="register.html" class="btn btn-primary btn-sm">+ Add Alumni</a>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Member</th><th>Batch</th><th>Branch</th><th>Company</th><th>Location</th><th>Actions</th></tr></thead>
+            <tbody id="dash-alumni-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- EVENTS -->
+      <section class="dash-panel" id="panel-events">
+        <div class="flex-between mb-2">
+          <h2 style="font-size:19px;">Manage Events & Reunions</h2>
+          <button type="button" class="btn btn-primary btn-sm" id="dash-add-event">+ Create Event</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Event & Venue</th><th>Date</th><th>Mode</th><th>RSVPs</th><th>Actions</th></tr></thead>
+            <tbody id="dash-events-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- JOBS -->
+      <section class="dash-panel" id="panel-jobs">
+        <div class="flex-between mb-2">
+          <h2 style="font-size:19px;">Manage Job Postings</h2>
+          <a href="jobs.html" class="btn btn-primary btn-sm">Open Job Board</a>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Role & Company</th><th>Type</th><th>Location</th><th>Salary</th><th>Action</th></tr></thead>
+            <tbody id="dash-jobs-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- MENTORSHIP -->
+      <section class="dash-panel" id="panel-mentorship">
+        <div class="flex-between mb-2">
+          <h2 style="font-size:19px;">Mentorship Requests</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Student</th><th>Mentor</th><th>Topic</th><th>Status</th><th>Update Status</th></tr></thead>
+            <tbody id="dash-mentor-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CAMPAIGNS -->
+      <section class="dash-panel" id="panel-campaigns">
+        <div class="flex-between mb-2">
+          <h2 style="font-size:19px;">Manage Fundraising Campaigns</h2>
+          <button type="button" class="btn btn-primary btn-sm" id="dash-add-camp">+ Launch Campaign</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Campaign</th><th>Target</th><th>Raised</th><th>Supporters</th><th>Action</th></tr></thead>
+            <tbody id="dash-camp-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ANNOUNCEMENTS -->
+      <section class="dash-panel" id="panel-announcements">
+        <div class="flex-between mb-2">
+          <h2 style="font-size:19px;">Manage Announcements</h2>
+          <button type="button" class="btn btn-primary btn-sm" id="dash-add-ann">+ Publish News</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Announcement</th><th>Category</th><th>Date</th><th>Action</th></tr></thead>
+            <tbody id="dash-ann-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- EMAIL LOG -->
+      <section class="dash-panel" id="panel-emails">
+        <div class="flex-between mb-2">
+          <h2 style="font-size:19px;">Simulated Email Notifications Log</h2>
+          <span class="badge badge-blue">Demo Outbox</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Recipient</th><th>Subject</th><th>Summary</th><th>Timestamp</th></tr></thead>
+            <tbody id="dash-email-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

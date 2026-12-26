@@ -1,0 +1,50 @@
+/* ==========================================================================
+   AURORA ALUMNI NETWORK — Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .filter-bar { grid-template-columns: repeat(3, 1fr); }
+  .filter-bar.compact { grid-template-columns: repeat(2, 1fr); }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .nav-link { padding: 7px 9px; font-size: 13px; }
+}
+
+@media (max-width: 980px) {
+  .nav-links { display: none; }
+  .mobile-toggle { display: grid; }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+  .auth-card { grid-template-columns: 1fr; }
+  .auth-aside { padding: 30px 26px; }
+  .auth-body { padding: 30px 24px; }
+}
+
+@media (max-width: 720px) {
+  .container { padding: 0 16px; }
+  .section { padding: 52px 0; }
+  .hero { min-height: 440px; }
+  .hero-content { padding: 56px 0 72px; }
+  .stats-strip { margin-top: -28px; }
+  .grid-3, .grid-2 { grid-template-columns: 1fr; }
+  .filter-bar, .filter-bar.compact { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-grid .full { grid-column: span 1; }
+  .profile-header-card { padding: 18px; margin-top: -48px; }
+  .avatar-lg { width: 84px; height: 84px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 26px; }
+  .user-chip-label { display: none; }
+  .user-chip { padding: 3px; }
+  .announcement-item { flex-direction: column; gap: 10px; }
+}
+
+@media (max-width: 520px) {
+  .grid-4, .stats-grid, .gallery-grid { grid-template-columns: 1fr; }
+  .brand-name { font-size: 15px; }
+  .brand img, .brand-mark { width: 32px; height: 32px; }
+  .header-actions { gap: 5px; }
+  .icon-btn { width: 34px; height: 34px; }
+  .toast-container { left: 14px; right: 14px; bottom: 14px; }
+  .toast { min-width: 0; max-width: none; }
+}
